@@ -8,6 +8,7 @@ namespace RuntimeModules {
     std::unique_ptr<ModuleBase> CreateHitEffect();
     std::unique_ptr<ModuleBase> CreatePredictDoubleHand();
     std::unique_ptr<ModuleBase> CreateShieldBreaker();
+    std::unique_ptr<ModuleBase> CreateTriggerBot();
     std::unique_ptr<ModuleBase> CreateFastPlace();
     std::unique_ptr<ModuleBase> CreateReach();
     std::unique_ptr<ModuleBase> CreateAutoTotem();
@@ -16,6 +17,7 @@ namespace RuntimeModules {
     std::unique_ptr<ModuleBase> CreateSafeWalk();
     std::unique_ptr<ModuleBase> CreateShortWindCharge();
     std::unique_ptr<ModuleBase> CreateAutoPearlCatch();
+    std::unique_ptr<ModuleBase> CreateKeyPearl();
     std::unique_ptr<ModuleBase> CreateHitCrystal();
     std::unique_ptr<ModuleBase> CreateAimAssist();
     std::unique_ptr<ModuleBase> CreateSilentAim();

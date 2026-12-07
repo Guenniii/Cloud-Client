@@ -24,7 +24,7 @@ inline std::string Report() {
         << ' ' << time.wHour << ':' << time.wMinute << ':' << time.wSecond << "\n"
         << "Renderer: " << U::RenderingBackendToStr() << "\n"
         << "Theme: " << Theme::Current().name << "\n"
-        << "HUD: " << Config::hud_enabled << " at " << Config::hud_x << ',' << Config::hud_y << "\n"
+        << "Info HUD: " << InfoHUD_Enabled.load() << " at " << Config::hud_x << ',' << Config::hud_y << "\n"
         << "Menu key (Windows VK): " << Config::menu_keybind.load() << "\n"
         << "OreSim seed configured: " << OreSim::hasManualSeed << "\n\n"
         << "Render-thread preparation timings (ms); no GPU/background job timings.\n"
@@ -39,12 +39,12 @@ inline std::string Report() {
     out << "\nRuntime features (1=enabled):\n";
     struct Entry { const char* name; std::atomic<bool>* value; };
     const Entry entries[]={
-        {"Auto Armor",&AutoArmor_Enabled},{"Refill",&Refill_Enabled},{"Hit Effect",&HitEffect_Enabled},{"Predict Double Hand",&PredictDoubleHand_Enabled},{"Auto Shield Breaker",&ShieldBreaker_Enabled},
+        {"Auto Armor",&AutoArmor_Enabled},{"Refill",&Refill_Enabled},{"Hit Effect",&HitEffect_Enabled},{"Predict Double Hand",&PredictDoubleHand_Enabled},{"Auto Shield Breaker",&ShieldBreaker_Enabled},{"Trigger Bot",&TriggerBot_Enabled},
         {"CW",&CW_Enabled},{"Reach",&Reach_Enabled},{"FastPlace",&FastPlace_Enabled},
         {"AutoSprint",&AutoSprint_Enabled},{"NoJumpDelay",&NoJumpDelay_Enabled},
         {"AutoTotem",&AutoTotem_Enabled},{"HitCrystal",&HitCrystal_Enabled},
-        {"Auto Pearl Catch",&AutoPearlCatch_Enabled},{"Short Wind Charge",&ShortWindCharge_Enabled},{"Safe Walk",&SafeWalk_Enabled},{"Auto Mace",&AutoMace_Enabled},{"Fake Lag", &FakeLag_Enabled}, {"Auto Tool",&AutoTool_Enabled},{"Breach Swap",&BreachSwap_Enabled},{"Safe Anchor",&SafeAnchor_Enabled},{"Aim Assist", &AimAssist_Enabled}, {"SilentAim",&Silent_Aim_Enabled},{"SeedCracker",&SeedCracker_Enabled},
-        {"OreSim",&OreSim_Enabled},{"Player ESP",&PlayerESP_Enabled}
+        {"Auto Pearl Catch",&AutoPearlCatch_Enabled},{"Short Wind Charge",&ShortWindCharge_Enabled},{"Key Pearl",&KeyPearl_Enabled},{"Safe Walk",&SafeWalk_Enabled},{"Auto Mace",&AutoMace_Enabled},{"Fake Lag", &FakeLag_Enabled}, {"Auto Tool",&AutoTool_Enabled},{"Breach Swap",&BreachSwap_Enabled},{"Safe Anchor",&SafeAnchor_Enabled},{"Aim Assist", &AimAssist_Enabled}, {"SilentAim",&Silent_Aim_Enabled},{"SeedCracker",&SeedCracker_Enabled},
+        {"OreSim",&OreSim_Enabled},{"Player ESP",&PlayerESP_Enabled},{"Totem Warner",&TotemWarner_Enabled}
     };
     for(const auto& entry:entries) out << entry.name << '=' << entry.value->load() << '\n';
     out << "\nModule settings and hotkeys (Windows VK; 0=unbound):\n";
